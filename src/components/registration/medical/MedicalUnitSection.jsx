@@ -1,79 +1,20 @@
-
 import AddressSelector from "../AddressSelector";
-import { FormField } from "../RegistrationFields";
-
-export default function MedicalUnitSection({
-  form,
-  errors,
-  onChange,
-  onLocationChange,
-}) {
-  return (
-    <section
-      className="bd-reg-section"
-      aria-labelledby="bd-medical-unit-title"
-    >
-      <h2
-        id="bd-medical-unit-title"
-        className="bd-reg-section-title"
-      >
-        2. Thông tin cơ sở y tế
-      </h2>
-
-      <p className="bd-reg-section-description">
-        Khai báo thông tin chính thức của cơ sở
-        để ADMIN xét duyệt.
-      </p>
-
-      <FormField
-        label="Tên cơ sở y tế"
-        name="unitName"
-        value={form.unitName}
-        onChange={onChange}
-        error={errors.unitName}
-        maxLength={150}
-        placeholder="Ví dụ: Bệnh viện Đa khoa Cần Thơ"
-        required
-      />
-
-      <FormField
-        label="Loại hình cơ sở"
-        name="unitType"
-        value={form.unitType}
-        onChange={onChange}
-        error={errors.unitType}
-        maxLength={30}
-        placeholder="Ví dụ: Bệnh viện đa khoa"
-        required
-      />
-
-      <FormField
-        label="Địa chỉ cơ sở"
-        name="unitAddress"
-        value={form.unitAddress}
-        onChange={onChange}
-        error={errors.unitAddress}
-        maxLength={255}
-        placeholder="Số nhà, tên đường, khu vực..."
-        required
-      />
-
-      <AddressSelector
-        province={form.province}
-        onChange={onLocationChange}
-        errors={errors}
-      />
-
-      <FormField
-        label="Số điện thoại cơ sở"
-        name="unitPhone"
-        value={form.unitPhone}
-        onChange={onChange}
-        error={errors.unitPhone}
-        type="tel"
-        maxLength={20}
-        placeholder="Số điện thoại liên hệ"
-      />
-    </section>
-  );
+import { FormField, TextAreaField } from "../RegistrationFields";
+export default function MedicalUnitSection({ form, errors, onChange }) {
+  const fields = [
+    ["medicalUnitName", "Tên đơn vị y tế", 200, true, "text", "Nhập tên đơn vị y tế"], ["medicalUnitType", "Loại hình đơn vị", 50, true, "text", "Ví dụ: Bệnh viện"],
+    ["licenseNumber", "Số giấy phép hoạt động", 80, true, "text", "Nhập số giấy phép hoạt động"], ["unitPhone", "Điện thoại đơn vị", 20, true, "tel", "Nhập số điện thoại đơn vị"],
+    ["representativeName", "Họ tên người đại diện", 150, true, "text", "Nhập họ và tên người đại diện"], ["representativePhone", "Điện thoại người đại diện (không bắt buộc)", 20, false, "tel", "Nhập số điện thoại người đại diện"],
+  ];
+  return <section className="space-y-5 border-t border-[#E2E6EB] pt-7" aria-labelledby="medical-unit-heading">
+    <h2 id="medical-unit-heading" className="text-base font-semibold text-[#263445]">Thông tin đơn vị y tế</h2>
+    <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+    {fields.map(([name, label, maxLength, required, type, placeholder]) => <FormField key={name} name={name} label={label} maxLength={maxLength} required={required} type={type} placeholder={placeholder} value={form[name]} error={errors[name]} onChange={onChange} />)}
+    </div>
+    <div className="space-y-5">
+      <AddressSelector value={form.location} onChange={value => onChange({ target: { name: "location", value } })} error={errors.location} required />
+      <FormField label="Địa chỉ chi tiết" name="unitAddress" value={form.unitAddress} onChange={onChange} error={errors.unitAddress} placeholder="Số nhà, tên đường, khu vực" maxLength={255} required />
+    </div>
+    <TextAreaField label="Mô tả đơn vị (không bắt buộc)" name="description" placeholder="Giới thiệu ngắn về đơn vị y tế" value={form.description} onChange={onChange} error={errors.description} />
+  </section>;
 }

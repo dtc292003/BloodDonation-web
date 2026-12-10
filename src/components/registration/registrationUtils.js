@@ -21,7 +21,7 @@ export function checkPassword(value, repeat) {
   if (value.length < 8 || value.length > 64) {
     errors.password = 'Mật khẩu phải từ 8 đến 64 ký tự.';
   } else if (new TextEncoder().encode(value).length > 72) {
-    errors.password = 'Mật khẩu vượt quá giới hạn 72 byte của hệ thống.';
+    errors.password = 'Mật khẩu quá dài, vui lòng sử dụng mật khẩu ngắn hơn.';
   }
   if (value !== repeat) errors.confirmPassword = 'Mật khẩu nhập lại chưa khớp.';
   return errors;

@@ -1,8 +1,9 @@
+import { EMPTY_LOCATION, joinAddress, validateAddress } from "./address.js";
 import {
   checkPassword,
   isEmail,
   isPastDate,
-} from "../components/registration/registrationUtils";
+} from "../components/registration/registrationUtils.js";
 
 // Dữ liệu khởi tạo
 export const INITIAL_USER_FORM = {
@@ -12,6 +13,7 @@ export const INITIAL_USER_FORM = {
   dateOfBirth: "",
   gender: "",
   address: "",
+  location: EMPTY_LOCATION,
   password: "",
   confirmPassword: "",
 };
@@ -28,12 +30,12 @@ export function validateUserRegistration(form) {
   }
 
   // Email
-  if (!isEmail(form.email)) {
+  if (!isEmail(form.email) || form.email.trim().length > 255) {
     errors.email = "Email không đúng định dạng.";
   }
 
   // Số điện thoại
-  if (!form.phoneNumber.trim()) {
+  if (!form.phoneNumber.trim() || form.phoneNumber.trim().length > 20) {
     errors.phoneNumber = "Vui lòng nhập số điện thoại.";
   }
 
@@ -45,10 +47,13 @@ export function validateUserRegistration(form) {
   }
 
   // Giới tính
-  if (!form.gender) {
+  if (!["NAM", "NU", "KHAC"].includes(form.gender)) {
     errors.gender = "Vui lòng chọn giới tính.";
   }
 
+  const addressErrors = validateAddress(form.address, form.location);
+  if (addressErrors.location) errors.location = addressErrors.location;
+  if (addressErrors.detail) errors.address = addressErrors.detail;
   return errors;
 }
 
@@ -61,6 +66,6 @@ export function buildUserRegistrationPayload(form) {
     phoneNumber: form.phoneNumber.trim(),
     dateOfBirth: form.dateOfBirth,
     gender: form.gender,
-    address: form.address.trim() || null,
+    address: joinAddress(form.address, form.location) || null,
   };
 }

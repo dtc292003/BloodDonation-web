@@ -8,12 +8,12 @@ export default function OtpDigitInputs({
   onDigitKeyDown,
 }) {
   return (
-    <div className="bd-reg-field">
-      <label htmlFor="bd-otp-digit-0" className="bd-reg-label">
+    <div className="flex min-w-0 flex-col gap-2">
+      <label htmlFor="bd-otp-digit-0" className="text-sm font-medium text-[#263445]">
         Mã xác minh OTP
       </label>
 
-      <div className="bd-otp-digits" aria-label="Nhập mã OTP 6 chữ số">
+      <div className="grid w-full min-w-0 grid-cols-6 gap-1.5 sm:gap-2" aria-label="Nhập mã OTP 6 chữ số">
         {digits.map((digit, index) => (
           <input
             key={index}
@@ -21,7 +21,7 @@ export default function OtpDigitInputs({
             ref={(element) => {
               digitRefs.current[index] = element;
             }}
-            className="bd-otp-digit"
+            className="h-12 w-full min-w-0 rounded-md border border-[#CBD5E1] bg-white text-center text-lg font-semibold tabular-nums text-[#263445] focus:border-[#B4232D] focus:outline-none focus:ring-2 focus:ring-[#B4232D]/20 aria-invalid:border-red-600 disabled:opacity-60"
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
@@ -37,7 +37,7 @@ export default function OtpDigitInputs({
         ))}
       </div>
 
-      <p className="bd-reg-hint">Bạn có thể dán cả mã 6 số vào bất kỳ ô nào.</p>
+      <p className="break-words text-sm leading-6 text-[#475569]">Bạn có thể dán cả mã 6 số vào bất kỳ ô nào.</p>
     </div>
   );
 }

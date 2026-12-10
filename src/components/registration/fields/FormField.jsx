@@ -46,7 +46,7 @@ export default function FormField({
         type={type}
         value={value ?? ""}
         onChange={onChange}
-        className={`${fieldControl} px-3 py-[2.5px] ${
+        className={`${fieldControl} px-3.5 py-2.5 ${
           error ? fieldControlError : ""
         }`}
         placeholder={placeholder}

@@ -45,7 +45,7 @@ export default function SelectField({
         }
         className={`
           ${fieldControl}
-          cursor-pointer px-3 py-[2.5px]
+          cursor-pointer px-3.5 py-2.5
           ${error ? fieldControlError : ""}
         `}
       >

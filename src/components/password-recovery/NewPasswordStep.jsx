@@ -18,15 +18,15 @@ export default function NewPasswordStep({
 }) {
   return (
     <>
-      <h1 className="bd-reg-title">Đặt mật khẩu mới</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-[#263445]">Đặt mật khẩu mới</h1>
 
-      <p className="bd-reg-subtitle">
+      <p className="text-sm leading-6 text-[#475569]">
         Tạo mật khẩu mới.
       </p>
 
       <form
         onSubmit={onSubmit}
-        className="bd-reg-form"
+        className="flex min-w-0 flex-col gap-4"
         noValidate
       >
         {apiError && <FormNotice>{apiError}</FormNotice>}
@@ -51,13 +51,13 @@ export default function NewPasswordStep({
           error={confirmPasswordError}
         />
 
-        <p className="bd-reg-hint">
-          mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt.
+        <p className="break-words text-sm leading-6 text-[#475569]">
+          Sử dụng mật khẩu từ 8 đến 64 ký tự. Nên kết hợp chữ cái, chữ số và ký tự đặc biệt.
         </p>
 
         <button
           type="submit"
-          className="bd-reg-submit"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#B4232D] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#941D27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4232D] disabled:cursor-not-allowed disabled:opacity-60"
           disabled={submitting}
         >
           {submitting ? "Đang cập nhật..." : "Đặt lại mật khẩu"}
@@ -65,7 +65,7 @@ export default function NewPasswordStep({
 
         <button
           type="button"
-          className="bd-reg-tab"
+          className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-[#B4232D] hover:underline disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2"
           disabled={submitting}
           onClick={onBack}
         >

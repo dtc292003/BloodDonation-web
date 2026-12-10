@@ -1,25 +1,5 @@
-
-import { useNavigate } from "react-router";
-import useAuth from "../../hooks/useAuth";
-
-function LogoutButton() {
-  const navigate = useNavigate();
-  const { clearSession } = useAuth();
-
-  const handleLogout = () => {
-    clearSession();
-    navigate("/login", { replace: true });
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={handleLogout}
-      className="rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
-    >
-      Đăng xuất
-    </button>
-  );
+import useLogout from "../../hooks/useLogout";
+export default function LogoutButton() {
+  const { loading, logout } = useLogout();
+  return <button type="button" onClick={logout} disabled={loading} className="min-h-11 rounded-md border border-[#E2E6EB] px-4 text-sm font-medium text-[#B4232D] transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-[#B4232D] disabled:opacity-60">{loading ? "Đang đăng xuất..." : "Đăng xuất"}</button>;
 }
-
-export default LogoutButton;

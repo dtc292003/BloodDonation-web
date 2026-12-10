@@ -12,7 +12,7 @@ function BrandLogo() {
       <img
         src={logo}
         alt="BloodDonation - Kết nối hiến máu"
-        className="h-16 w-auto object-contain sm:h-20"
+        className="h-12 max-w-40 w-auto object-contain sm:h-14"
       />
     </Link>
   );

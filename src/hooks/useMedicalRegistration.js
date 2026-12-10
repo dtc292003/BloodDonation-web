@@ -1,122 +1,31 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-
-import { registerMedicalWithDocument } from "../api/registrationApi";
-
-import { validateDocument } from "../components/registration/registrationUtils";
-
-import {
-  INITIAL_MEDICAL_FORM,
-  validateMedicalRegistration,
-  buildMedicalRegistrationPayload,
-} from "../utils/medicalRegistration";
-
+import { registerMedicalWithDocument } from "../api/registrationApi.js";
+import { INITIAL_MEDICAL_FORM, validateMedicalRegistration, buildMedicalRegistrationPayload } from "../utils/medicalRegistration.js";
+import { validateDocument } from "../components/registration/registrationUtils.js";
+import { ROLES } from "../constants/roles.js";
 export default function useMedicalRegistration() {
   const navigate = useNavigate();
-
   const [form, setForm] = useState(INITIAL_MEDICAL_FORM);
-  const [file, setFile] = useState(null);
+  const [files, setFiles] = useState([]);
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
-  // Cập nhật các trường thông thường
-  const change = (event) => {
-    const { name, value } = event.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setErrors((prev) => ({
-      ...prev,
-      [name]: undefined,
-    }));
-
-    setApiError("");
+  const change = event => { const { name, value } = event.target; setForm(old => ({ ...old, [name]: value })); setErrors(old => ({ ...old, [name]: undefined })); setApiError(""); };
+  const changeFile = event => {
+    const next = Array.from(event.target.files || []);
+    setFiles(next); setApiError("");
+    setErrors(old => ({ ...old, document: next.length ? next.map(validateDocument).find(Boolean) : "Vui lòng chọn giấy tờ xác minh." }));
   };
-
-  // Cập nhật tỉnh và phường/xã
-  const changeLocation = ({ province, ward }) => {
-    setForm((prev) => ({
-      ...prev,
-      province,
-      ward,
-    }));
-
-    setErrors((prev) => ({
-      ...prev,
-      province: undefined,
-      ward: undefined,
-    }));
-
-    setApiError("");
-  };
-
-  // Chọn giấy tờ xác minh
-  const changeFile = (event) => {
-    const nextFile = event.target.files?.[0] || null;
-
-    setFile(nextFile);
-
-    setErrors((prev) => ({
-      ...prev,
-      document: nextFile
-        ? validateDocument(nextFile)
-        : "Vui lòng chọn giấy tờ xác minh.",
-    }));
-
-    setApiError("");
-  };
-
-  // Gửi đăng ký cơ sở y tế
-  const submit = async (event) => {
-    event.preventDefault();
-
-    if (submitting) return;
-
-    const nextErrors = validateMedicalRegistration(form, file);
-
-    setErrors(nextErrors);
-    setApiError("");
-
-    if (Object.keys(nextErrors).length > 0) {
-      return;
-    }
-
+  const submit = async event => {
+    event.preventDefault(); if (submitting) return;
+    const nextErrors = validateMedicalRegistration(form, files); setErrors(nextErrors); setApiError("");
+    if (Object.keys(nextErrors).length) return;
+    setSubmitting(true);
     const payload = buildMedicalRegistrationPayload(form);
-
-    try {
-      setSubmitting(true);
-
-      await registerMedicalWithDocument(payload, file);
-
-      // Chuyển sang xác minh email
-      navigate("/verify-email", {
-        state: {
-          email: payload.email,
-          accountType: "MEDICAL",
-        },
-      });
-    } catch (error) {
-      setApiError(
-        error?.message || "Không thể đăng ký cơ sở y tế. Vui lòng thử lại.",
-      );
-    } finally {
-      setSubmitting(false);
-    }
+    try { await registerMedicalWithDocument(payload, files); navigate("/verify-email", { state: { email: payload.email, accountType: ROLES.MEDICAL } }); }
+    catch (err) { setApiError(err.message || "Không thể đăng ký đơn vị y tế."); }
+    finally { setSubmitting(false); }
   };
-
-  return {
-    form,
-    file,
-    errors,
-    apiError,
-    submitting,
-    change,
-    changeLocation,
-    changeFile,
-    submit,
-  };
+  return { form, files, errors, apiError, submitting, change, changeFile, submit };
 }

@@ -1,11 +1,11 @@
 import { useState } from "react";
 
-import { forgotPassword, resetPassword } from "../api/passwordRecoveryApi";
+import { forgotPassword, resetPassword } from "../api/passwordRecoveryApi.js";
 
 import {
   checkPassword,
   isEmail,
-} from "../components/registration/registrationUtils";
+} from "../components/registration/registrationUtils.js";
 
 export const RECOVERY_STEP = {
   EMAIL: 1,
@@ -14,10 +14,10 @@ export const RECOVERY_STEP = {
   SUCCESS: 4,
 };
 
-export default function usePasswordRecovery() {
+export default function usePasswordRecovery({ initialEmail = "", onResetSuccess } = {}) {
   const [step, setStep] = useState(RECOVERY_STEP.EMAIL);
 
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
   const [otp, setOtp] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -173,6 +173,7 @@ export default function usePasswordRecovery() {
       setConfirmPassword("");
 
       setStep(RECOVERY_STEP.SUCCESS);
+      onResetSuccess?.();
     } catch (error) {
       setApiError(
         error.message ||

@@ -10,14 +10,14 @@ export default function EmailStep({
 }) {
   return (
     <>
-      <h1 className="bd-reg-title">Quên mật khẩu?</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-[#263445]">Quên mật khẩu?</h1>
 
-      <p className="bd-reg-subtitle">
+      <p className="text-sm leading-6 text-[#475569]">
         Nhập email đã đăng ký tài khoản BloodDonation để yêu cầu mã OTP đặt lại
         mật khẩu.
       </p>
 
-      <form onSubmit={onSubmit} noValidate className="bd-reg-form">
+      <form onSubmit={onSubmit} noValidate className="flex min-w-0 flex-col gap-4">
         {apiError && <FormNotice>{apiError}</FormNotice>}
 
         <FormField
@@ -32,7 +32,7 @@ export default function EmailStep({
           required
         />
 
-        <button type="submit" className="bd-reg-submit" disabled={submitting}>
+        <button type="submit" className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#B4232D] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#941D27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B4232D] disabled:cursor-not-allowed disabled:opacity-60" disabled={submitting}>
           {submitting ? "Đang xử lý..." : "Gửi mã xác minh"}
         </button>
       </form>

@@ -1,162 +1,38 @@
-// src/components/registration/AddressSelector.jsx
-import { useEffect, useId, useState } from 'react';
-import { getProvinces, getWards } from '../../api/addressApi';
+import { useId } from "react";
+import useAddressOptions from "../../hooks/useAddressOptions";
+import { EMPTY_LOCATION, selectProvince, selectWard } from "../../utils/address";
+import { fieldWrapper, fieldLabel, fieldRequired, fieldControl, fieldControlError, fieldError } from "./fields/fieldStyles";
 
-export default function AddressSelector({ province, onChange, errors = {} }) {
-  const provinceId = useId();
-  const wardId = useId();
-  const [provinces, setProvinces] = useState([]);
-  const [wards, setWards] = useState([]);
-  const [provinceCode, setProvinceCode] = useState('');
-  const [wardCode, setWardCode] = useState('');
-  const [loadingProvinces, setLoadingProvinces] = useState(true);
-  const [loadingWards, setLoadingWards] = useState(false);
-  const [provinceError, setProvinceError] = useState('');
-  const [wardError, setWardError] = useState('');
-  const [provinceRetry, setProvinceRetry] = useState(0);
-  const [wardRetry, setWardRetry] = useState(0);
-
-  // Tải tỉnh/thành khi mở form hoặc khi nhấn Thử tải lại.
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getProvinces(controller.signal)
-      .then((items) => {
-        if (!controller.signal.aborted) {
-          setProvinces(items);
-          setProvinceError('');
-        }
-      })
-      .catch((error) => {
-        if (!controller.signal.aborted) {
-          setProvinceError(`Không tải được tỉnh/thành: ${error.message}`);
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoadingProvinces(false);
-      });
-
-    return () => controller.abort();
-  }, [provinceRetry]);
-
-  // Chỉ tải danh sách phường/xã của tỉnh đã chọn.
-  useEffect(() => {
-    if (!provinceCode) return;
-
-    const controller = new AbortController();
-    getWards(provinceCode, controller.signal)
-      .then((items) => {
-        if (!controller.signal.aborted) {
-          setWards(items);
-          setWardError(items.length ? '' : 'Không có phường/xã nào được API trả về.');
-        }
-      })
-      .catch((error) => {
-        if (!controller.signal.aborted) {
-          setWardError(`Không tải được phường/xã: ${error.message}`);
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoadingWards(false);
-      });
-
-    return () => controller.abort();
-  }, [provinceCode, wardRetry]);
-
-  function changeProvince(event) {
-    const code = event.target.value;
-    const selected = provinces.find((item) => String(item.code) === code);
-    setProvinceCode(code);
-    setWardCode('');
-    setWards([]);
-    setWardError('');
-    setLoadingWards(Boolean(code));
-    onChange({ province: selected?.name ?? '', ward: '' });
-  }
-
-  function changeWard(event) {
-    const code = event.target.value;
-    const selected = wards.find((item) => String(item.code) === code);
-    setWardCode(code);
-    onChange({ province, ward: selected?.name ?? '' });
-  }
-
-  function retryProvinces() {
-    setProvinceError('');
-    setLoadingProvinces(true);
-    setProvinceRetry((n) => n + 1);
-  }
-
-  function retryWards() {
-    setWardError('');
-    setWards([]);
-    setWardCode('');
-    setLoadingWards(true);
-    onChange({ province, ward: '' });
-    setWardRetry((n) => n + 1);
-  }
-
+function AddressSelect({ label, value, items, onChange, placeholder, disabled, required, error, onRetry }) {
+  const id = useId();
   return (
-    <div className="bd-reg-grid-two">
-      <div className="bd-reg-field">
-        <label htmlFor={provinceId} className="bd-reg-label">
-          Tỉnh/Thành phố <span className="bd-reg-required">*</span>
-        </label>
-        <select
-          id={provinceId}
-          name="province"
-          className={`bd-reg-input bd-reg-select ${errors.province ? 'bd-reg-input-error' : ''}`}
-          value={provinceCode}
-          onChange={changeProvince}
-          disabled={loadingProvinces}
-          required
-        >
-          <option value="">
-            {loadingProvinces ? 'Đang tải tỉnh/thành...' : 'Chọn tỉnh/thành phố'}
-          </option>
-          {provinces.map((item) => (
-            <option key={item.code} value={String(item.code)}>{item.name}</option>
-          ))}
-        </select>
-        {provinceError && (
-          <div className="bd-reg-error" role="alert">
-            {provinceError}{' '}
-            <button type="button" onClick={retryProvinces}>Thử tải lại</button>
-          </div>
-        )}
-        {errors.province && <span className="bd-reg-error">{errors.province}</span>}
-      </div>
+    <div className={fieldWrapper}>
+      <label htmlFor={id} className={fieldLabel}>{label}{required && <span className={fieldRequired} aria-hidden="true"> *</span>}</label>
+      <select id={id} value={value} onChange={event => onChange(items.find(item => String(item.code) === event.target.value))}
+        required={required} disabled={disabled} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined}
+        className={`${fieldControl} px-3.5 py-2.5 disabled:cursor-not-allowed disabled:bg-[#F7F8FA] ${error ? fieldControlError : ""}`}>
+        <option value="">{placeholder}</option>
+        {items.map(item => <option key={item.code} value={String(item.code)}>{item.name}</option>)}
+      </select>
+      {error && <div id={`${id}-error`} className={fieldError} role="alert">{error}{onRetry && <button type="button" onClick={onRetry} className="ml-2 min-h-11 font-semibold text-[#B4232D] underline underline-offset-4 focus-visible:outline-2">Thử tải lại</button>}</div>}
+    </div>
+  );
+}
 
-      <div className="bd-reg-field">
-        <label htmlFor={wardId} className="bd-reg-label">
-          Phường/Xã/Đặc khu <span className="bd-reg-required">*</span>
-        </label>
-        <select
-          id={wardId}
-          name="ward"
-          className={`bd-reg-input bd-reg-select ${errors.ward ? 'bd-reg-input-error' : ''}`}
-          value={wardCode}
-          onChange={changeWard}
-          disabled={!provinceCode || loadingWards || wards.length === 0}
-          required
-        >
-          <option value="">
-            {!provinceCode
-              ? 'Chọn tỉnh/thành trước'
-              : loadingWards ? 'Đang tải phường/xã...' : 'Chọn phường/xã/đặc khu'}
-          </option>
-          {wards.map((item) => (
-            <option key={item.code} value={String(item.code)}>{item.name}</option>
-          ))}
-        </select>
-        {wardError && (
-          <div className="bd-reg-error" role="alert">
-            {wardError}{' '}
-            <button type="button" onClick={retryWards}>Thử tải lại</button>
-          </div>
-        )}
-        {errors.ward && <span className="bd-reg-error">{errors.ward}</span>}
-      </div>
+export default function AddressSelector({ value = EMPTY_LOCATION, onChange, error, required = false }) {
+  const options = useAddressOptions(value.provinceCode);
+  return (
+    <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+      <AddressSelect label="Tỉnh/Thành phố" value={value.provinceCode} items={options.provinces}
+        onChange={item => onChange(selectProvince(item))} required={required}
+        disabled={options.loadingProvinces || Boolean(options.provinceError)}
+        placeholder={options.loadingProvinces ? "Đang tải tỉnh/thành phố…" : "Chọn tỉnh/thành phố"}
+        error={options.provinceError || (!value.provinceCode ? error : "")} onRetry={options.provinceError ? options.retryProvinces : undefined} />
+      <AddressSelect label="Phường/Xã/Đặc khu" value={value.wardCode} items={options.wards}
+        onChange={item => onChange(selectWard(value, item))} required={required}
+        disabled={!value.provinceCode || options.loadingWards || Boolean(options.wardError)}
+        placeholder={!value.provinceCode ? "Chọn tỉnh/thành phố trước" : options.loadingWards ? "Đang tải phường/xã…" : "Chọn phường/xã/đặc khu"}
+        error={options.wardError || (value.provinceCode ? error : "")} onRetry={options.wardError ? options.retryWards : undefined} />
     </div>
   );
 }

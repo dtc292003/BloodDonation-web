@@ -1,55 +1,19 @@
 import { FormNotice } from "../RegistrationFields";
-
+import RegistrationErrorSummary from "../RegistrationErrorSummary";
+import PrimaryButton from "../../common/PrimaryButton";
 import MedicalAccountSection from "./MedicalAccountSection";
 import MedicalUnitSection from "./MedicalUnitSection";
 import MedicalDocumentSection from "./MedicalDocumentSection";
-
-export default function MedicalRegistrationForm({
-  form,
-  file,
-  errors,
-  apiError,
-  submitting,
-  change,
-  changeLocation,
-  changeFile,
-  submit,
-}) {
-  return (
-    <form onSubmit={submit} noValidate className="bd-reg-form">
-      {apiError && <FormNotice>{apiError}</FormNotice>}
-
+export default function MedicalRegistrationForm({ form, files, errors, apiError, submitting, change, changeFile, submit }) {
+  return <form onSubmit={submit} noValidate aria-busy={submitting} className="space-y-6">
+    {apiError && <FormNotice>{apiError}</FormNotice>}
+    <RegistrationErrorSummary errors={errors} />
+    <fieldset disabled={submitting} className="min-w-0 space-y-7 disabled:opacity-70">
       <MedicalAccountSection form={form} errors={errors} onChange={change} />
-
-      <MedicalUnitSection
-        form={form}
-        errors={errors}
-        onChange={change}
-        onLocationChange={changeLocation}
-      />
-
-      <MedicalDocumentSection
-        form={form}
-        file={file}
-        errors={errors}
-        onChange={change}
-        onFileChange={changeFile}
-      />
-
-      <div className="bd-reg-approval-note">
-        <span className="material-symbols-outlined" aria-hidden="true">
-          info
-        </span>
-
-        <p>
-          Sau khi đăng ký, hệ thống gửi OTP đến email cơ sở y tế. Tài khoản chỉ
-          được đăng nhập sau khi ADMIN phê duyệt.
-        </p>
-      </div>
-
-      <button className="bd-reg-submit" type="submit" disabled={submitting}>
-        {submitting ? "Đang gửi hồ sơ..." : "Gửi hồ sơ đăng ký"}
-      </button>
-    </form>
-  );
+      <MedicalUnitSection form={form} errors={errors} onChange={change} />
+      <MedicalDocumentSection files={files} errors={errors} onFileChange={changeFile} />
+    </fieldset>
+    <p className="rounded-lg border border-[#E2E6EB] bg-[#F7F8FA] p-4 text-sm leading-6 text-[#475569]">Sau khi xác thực email, đơn vị phải chờ quản trị viên xét duyệt trước khi hoạt động.</p>
+    <PrimaryButton type="submit" loading={submitting}>Gửi hồ sơ đăng ký</PrimaryButton>
+  </form>;
 }

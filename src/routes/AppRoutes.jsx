@@ -1,5 +1,13 @@
 import { Routes, Route } from "react-router";
 
+import { ROLES } from "../constants/roles";
+import GuestRoute from "./GuestRoute";
+import StaffLayout from "../layouts/StaffLayout";
+import StaffDashboard from "../pages/staff/StaffDashboard";
+import TemporaryPasswordPage from "../pages/auth/TemporaryPasswordPage";
+import ProfilePage from "../pages/profile/ProfilePage";
+import ChangePasswordPage from "../pages/profile/ChangePasswordPage";
+
 // Public Pages
 import HomePage from "../pages/HomePage";
 import LoginPage from "../pages/auth/LoginPage";
@@ -38,38 +46,54 @@ function AppRoutes() {
       <Route path="/" element={<HomePage />} />
 
       {/* 2. Authentication */}
+      <Route element={<GuestRoute />}>
       <Route element={<AuthLayout />}>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/register-medical" element={<MedicalRegisterPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/change-temporary-password" element={<TemporaryPasswordPage />} />
+      </Route>
       </Route>
 
       {/* 3. Trang lỗi phân quyền */}
       <Route path="/forbidden" element={<ForbiddenPage />} />
 
       {/* 4. USER */}
-      <Route element={<ProtectedRoute allowedRoles={["USER"]} />}>
+      <Route element={<ProtectedRoute allowedRoles={[ROLES.USER]} />}>
         <Route path="/user" element={<UserLayout />}>
           <Route index element={<UserDashboard />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="change-password" element={<ChangePasswordPage />} />
         </Route>
       </Route>
 
       {/* 5. MEDICAL */}
-      <Route element={<ProtectedRoute allowedRoles={["MEDICAL"]} />}>
+      <Route element={<ProtectedRoute allowedRoles={[ROLES.MEDICAL]} />}>
         <Route path="/medical" element={<MedicalLayout />}>
           <Route index element={<MedicalDashboard />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="change-password" element={<ChangePasswordPage />} />
         </Route>
       </Route>
 
       {/* 6. ADMIN */}
-      <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
+      <Route element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="change-password" element={<ChangePasswordPage />} />
         </Route>
       </Route>
 
+      <Route element={<ProtectedRoute allowedRoles={[ROLES.STAFF]} />}>
+        <Route path="/staff" element={<StaffLayout />}>
+          <Route index element={<StaffDashboard />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="change-password" element={<ChangePasswordPage />} />
+        </Route>
+      </Route>
       {/* 7. Trang không tồn tại */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

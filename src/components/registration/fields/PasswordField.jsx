@@ -1,5 +1,6 @@
 
 import { useId, useState } from "react";
+import PasswordVisibilityButton from "../../common/PasswordVisibilityButton";
 
 import {
   fieldWrapper,
@@ -18,6 +19,9 @@ export default function PasswordField({
   error,
   autoComplete = "new-password",
   required = true,
+  placeholder = name === "confirmPassword" ? "Nhập lại mật khẩu" : "Nhập mật khẩu",
+  describedBy,
+  matches,
 }) {
   const id = useId();
   const [visible, setVisible] = useState(false);
@@ -39,8 +43,8 @@ export default function PasswordField({
           ${fieldControl}
           flex w-full min-w-0 items-center overflow-hidden
           focus-within:border-[#B4232D]
-          focus-within:shadow-[0_0_0_3px_rgba(180,35,45,0.08)]
-          ${error ? fieldControlError : ""}
+          focus-within:ring-2 focus-within:ring-[#B4232D]/15
+          ${error || matches === false ? fieldControlError : ""}
         `}
       >
         <input
@@ -50,48 +54,30 @@ export default function PasswordField({
           value={value ?? ""}
           onChange={onChange}
           autoComplete={autoComplete}
+          placeholder={placeholder}
           minLength={8}
           maxLength={64}
           required={required}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-invalid={Boolean(error || matches === false)}
+          aria-describedby={[describedBy, error ? `${id}-error` : typeof matches === "boolean" ? `${id}-match` : null].filter(Boolean).join(" ") || undefined}
           className="
-            h-10 min-w-0 flex-1
+            min-h-[46px] min-w-0 flex-1
             border-0 bg-transparent
-            px-3 py-2
-            text-[13.5px] text-[#263445]
+            px-3.5 py-2
+            text-base text-[#263445] sm:text-sm
             outline-none
-            placeholder:text-[#94A3B8]
+            placeholder:text-[#64748B] [&::-ms-reveal]:hidden
           "
         />
 
-        <button
-          type="button"
-          onClick={() => setVisible((prev) => !prev)}
-          aria-label={visible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-          aria-pressed={visible}
-          className="
-            grid h-10 w-10 shrink-0
-            cursor-pointer place-items-center
-            border-0 bg-transparent p-0
-            text-[#68788A]
-            hover:text-[#B4232D]
-            focus-visible:outline-2
-            focus-visible:outline-offset-2px
-            focus-visible:outline-[#B4232D]
-          "
-        >
-          <span
-            className="
-              material-symbols-outlined
-              text-[20px] leading-none
-            "
-            aria-hidden="true"
-          >
-            {visible ? "visibility_off" : "visibility"}
-          </span>
-        </button>
+        <PasswordVisibilityButton visible={visible} onToggle={() => setVisible(prev => !prev)} className="h-[46px]" />
       </div>
+
+      {!error && typeof matches === "boolean" && (
+        <span id={`${id}-match`} role="status" className={matches ? "text-xs leading-5 text-[#15803D]" : fieldError}>
+          {matches ? "Mật khẩu trùng khớp." : "Mật khẩu nhập lại chưa khớp."}
+        </span>
+      )}
 
       {error && (
         <span
