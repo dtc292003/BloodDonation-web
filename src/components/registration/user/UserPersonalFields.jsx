@@ -1,4 +1,5 @@
-import { FormField, SelectField, GENDER_OPTIONS } from "../RegistrationFields";
+import { FormField, SelectField } from "../RegistrationFields";
+import { GENDER_OPTIONS } from "../registrationOptions";
 
 import { todayLocal } from "../registrationUtils";
 

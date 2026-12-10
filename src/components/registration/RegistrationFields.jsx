@@ -9,9 +9,3 @@ export { default as TextAreaField } from "./fields/TextAreaField";
 export { default as FormNotice } from "./fields/FormNotice";
 
 export { default as RegistrationSuccess } from "./fields/RegistrationSuccess";
-
-export const GENDER_OPTIONS = [
-  { value: "NAM", label: "Nam" },
-  { value: "NU", label: "Nữ" },
-  { value: "KHAC", label: "Khác" },
-];
