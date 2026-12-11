@@ -14,7 +14,10 @@ export const RECOVERY_STEP = {
   SUCCESS: 4,
 };
 
-export default function usePasswordRecovery({ initialEmail = "", onResetSuccess } = {}) {
+export default function usePasswordRecovery({
+  initialEmail = "",
+  onResetSuccess,
+} = {}) {
   const [step, setStep] = useState(RECOVERY_STEP.EMAIL);
 
   const [email, setEmail] = useState(initialEmail);

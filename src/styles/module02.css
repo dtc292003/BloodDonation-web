@@ -1,0 +1,25 @@
+/* Scoped to public and management routes. Authentication V10 stays unchanged. */
+.bd-workspace, .bd-public {
+  --bd-primary: #B4232D;
+  --bd-primary-hover: #941D27;
+  --bd-primary-soft: #FDF2F2;
+  --bd-ink: #263445;
+  --bd-muted: #475569;
+  --bd-line: #E2E6EB;
+  --bd-surface: #FFFFFF;
+  --bd-canvas: #F7F8FA;
+  --bd-control-line: #CBD5E1;
+  --bd-radius: 12px;
+  --bd-control-height: 44px;
+  --bd-space: 4px;
+  color: var(--bd-ink);
+}
+.bd-workspace :focus-visible, .bd-public :focus-visible {
+  outline: 2px solid var(--bd-primary);
+  outline-offset: 3px;
+}
+.bd-workspace main, .bd-public main { scroll-margin-top: 120px; }
+.bd-wrap { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .bd-workspace *, .bd-public * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

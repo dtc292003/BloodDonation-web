@@ -10,7 +10,14 @@ export default function LoginPage() {
 
   return (
     <>
-      {typeof state?.notice === "string" && <p role="status" className="mb-4 rounded-md border border-[#E2E6EB] p-3 text-sm text-[#475569]">{state.notice}</p>}
+      {typeof state?.notice === "string" && (
+        <p
+          role="status"
+          className="mb-4 rounded-md border border-[#E2E6EB] p-3 text-sm text-[#475569]"
+        >
+          {state.notice}
+        </p>
+      )}
       <LoginForm
         email={login.email}
         password={login.password}

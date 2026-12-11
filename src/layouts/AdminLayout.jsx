@@ -1,17 +1,4 @@
-
-import DashboardLayout from "./DashboardLayout";
-
-const menuItems = [
-  { label: "Tổng quan", path: "/admin" },
-];
-
-function AdminLayout() {
-  return (
-    <DashboardLayout
-      title="Quản trị hệ thống"
-      menuItems={menuItems}
-    />
-  );
+import ManagementLayout from "./ManagementLayout";
+export default function AdminLayout() {
+  return <ManagementLayout />;
 }
-
-export default AdminLayout;

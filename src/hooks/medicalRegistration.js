@@ -1,4 +1,3 @@
-
 import {
   checkPassword,
   isEmail,
@@ -19,10 +18,7 @@ export const INITIAL_MEDICAL_FORM = {
 };
 
 export function validateMedicalRegistration(form, file) {
-  const errors = checkPassword(
-    form.password,
-    form.confirmPassword
-  );
+  const errors = checkPassword(form.password, form.confirmPassword);
 
   // Email cơ sở y tế
   if (!isEmail(form.email)) {
@@ -65,8 +61,7 @@ export function validateMedicalRegistration(form, file) {
   }
 
   if (!form.verificationInfo.trim()) {
-    errors.verificationInfo =
-      "Vui lòng nhập thông tin giấy phép/xác minh.";
+    errors.verificationInfo = "Vui lòng nhập thông tin giấy phép/xác minh.";
   }
 
   const fileError = validateDocument(file);

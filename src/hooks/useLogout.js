@@ -12,9 +12,17 @@ export default function useLogout() {
     const operation = logoutSession();
     const revision = getRevision();
     navigate("/login", { replace: true });
-    try { await operation; }
-    catch {
-      if (revision === getRevision()) navigate("/login", { replace: true, state: { notice: "Đã thoát khỏi thiết bị này, nhưng chưa xác nhận thu hồi phiên tại máy chủ." } });
+    try {
+      await operation;
+    } catch {
+      if (revision === getRevision())
+        navigate("/login", {
+          replace: true,
+          state: {
+            notice:
+              "Đã thoát khỏi thiết bị này, nhưng chưa xác nhận thu hồi phiên tại máy chủ.",
+          },
+        });
     }
   }
   return { loading, logout };

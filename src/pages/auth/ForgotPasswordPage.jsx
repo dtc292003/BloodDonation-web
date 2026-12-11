@@ -9,17 +9,20 @@ import OtpStep from "../../components/password-recovery/OtpStep";
 import NewPasswordStep from "../../components/password-recovery/NewPasswordStep";
 import ResetSuccess from "../../components/password-recovery/ResetSuccess";
 
-
 export default function ForgotPasswordPage() {
   const { step, emailStepProps, otpStepProps, passwordStepProps } =
     usePasswordRecovery();
 
   return (
     <div className="w-full min-w-0 space-y-5">
-      <div className="text-xs font-semibold tracking-wide text-[#B4232D]">BẢO MẬT TÀI KHOẢN</div>
+      <div className="text-xs font-semibold tracking-wide text-[#B4232D]">
+        BẢO MẬT TÀI KHOẢN
+      </div>
 
       {step !== RECOVERY_STEP.SUCCESS && (
-        <p className="break-words text-sm leading-6 text-[#475569]">Bước {step} / 3</p>
+        <p className="break-words text-sm leading-6 text-[#475569]">
+          Bước {step} / 3
+        </p>
       )}
 
       {step === RECOVERY_STEP.EMAIL && <EmailStep {...emailStepProps} />}

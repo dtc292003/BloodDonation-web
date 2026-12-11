@@ -1,12 +1,9 @@
-
 import { Link } from "react-router";
 
 function ForbiddenPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-[#F7F8FA] px-6">
-      <h1 className="text-5xl font-bold text-[#B4232D]">
-        403
-      </h1>
+      <h1 className="text-5xl font-bold text-[#B4232D]">403</h1>
 
       <h2 className="mt-4 text-xl font-semibold text-slate-900">
         Không có quyền truy cập

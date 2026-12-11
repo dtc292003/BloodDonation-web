@@ -1,2 +1,4 @@
-import SessionOverview from "../../components/auth/SessionOverview";
-export default function StaffDashboard() { return <SessionOverview />; }
+import WorkOverview from "../../components/management/WorkOverview";
+export default function StaffDashboard() {
+  return <WorkOverview />;
+}

@@ -1,11 +1,8 @@
-
 export function getRoleFromToken(token) {
   try {
     const payload = token.split(".")[1];
 
-    const normalized = payload
-      .replace(/-/g, "+")
-      .replace(/_/g, "/");
+    const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
 
     const decoded = JSON.parse(atob(normalized));
 

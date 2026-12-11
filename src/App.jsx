@@ -1,4 +1,3 @@
-
 import AuthProvider from "./contexts/AuthProvider";
 import AppRoutes from "./routes/AppRoutes";
 

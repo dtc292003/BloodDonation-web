@@ -5,7 +5,6 @@ import useEmailVerification from "../../hooks/useEmailVerification";
 import VerifyEmailForm from "../../components/email-verification/VerifyEmailForm";
 import VerificationSuccess from "../../components/email-verification/VerificationSuccess";
 
-
 export default function VerifyEmailPage() {
   const { verified, accountType, normalizedEmail, formProps } =
     useEmailVerification();
@@ -26,9 +25,13 @@ export default function VerifyEmailPage() {
           mark_email_unread
         </span>
 
-        <div className="text-xs font-semibold tracking-wide text-[#B4232D]">XÁC MINH TÀI KHOẢN</div>
+        <div className="text-xs font-semibold tracking-wide text-[#B4232D]">
+          XÁC MINH TÀI KHOẢN
+        </div>
 
-        <h1 className="text-2xl font-bold tracking-tight text-[#263445]">Xác minh email</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#263445]">
+          Xác minh email
+        </h1>
 
         <p className="text-sm leading-6 text-[#475569]">
           Nhập mã gồm 6 chữ số đã được gửi đến địa chỉ email đăng ký.

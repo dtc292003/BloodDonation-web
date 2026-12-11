@@ -12,22 +12,46 @@ export default function useAddressOptions(provinceCode) {
 
   useEffect(() => {
     const controller = new AbortController();
-    getProvinces(controller.signal).then(items => {
-      if (!controller.signal.aborted) setProvinceResult({ key: provinceRetry, items, error: items.length ? "" : "Không có dữ liệu tỉnh/thành phố." });
-    }).catch(() => {
-      if (!controller.signal.aborted) setProvinceResult({ key: provinceRetry, items: [], error: "Không tải được tỉnh/thành phố. Vui lòng thử lại." });
-    });
+    getProvinces(controller.signal)
+      .then((items) => {
+        if (!controller.signal.aborted)
+          setProvinceResult({
+            key: provinceRetry,
+            items,
+            error: items.length ? "" : "Không có dữ liệu tỉnh/thành phố.",
+          });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setProvinceResult({
+            key: provinceRetry,
+            items: [],
+            error: "Không tải được tỉnh/thành phố. Vui lòng thử lại.",
+          });
+      });
     return () => controller.abort();
   }, [provinceRetry]);
 
   useEffect(() => {
     if (!provinceCode) return;
     const controller = new AbortController();
-    getWards(provinceCode, controller.signal).then(items => {
-      if (!controller.signal.aborted) setWardResult({ key: wardKey, items, error: items.length ? "" : "Không có dữ liệu phường/xã/đặc khu." });
-    }).catch(() => {
-      if (!controller.signal.aborted) setWardResult({ key: wardKey, items: [], error: "Không tải được phường/xã/đặc khu. Vui lòng thử lại." });
-    });
+    getWards(provinceCode, controller.signal)
+      .then((items) => {
+        if (!controller.signal.aborted)
+          setWardResult({
+            key: wardKey,
+            items,
+            error: items.length ? "" : "Không có dữ liệu phường/xã/đặc khu.",
+          });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setWardResult({
+            key: wardKey,
+            items: [],
+            error: "Không tải được phường/xã/đặc khu. Vui lòng thử lại.",
+          });
+      });
     return () => controller.abort();
   }, [provinceCode, wardKey]);
 
@@ -40,7 +64,7 @@ export default function useAddressOptions(provinceCode) {
     loadingWards: Boolean(provinceCode) && !wardReady,
     provinceError: provinceReady ? provinceResult.error : "",
     wardError: wardReady ? wardResult.error : "",
-    retryProvinces: () => setProvinceRetry(old => old + 1),
-    retryWards: () => setWardRetry(old => old + 1),
+    retryProvinces: () => setProvinceRetry((old) => old + 1),
+    retryWards: () => setWardRetry((old) => old + 1),
   };
 }
