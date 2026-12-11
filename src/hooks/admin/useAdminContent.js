@@ -2,8 +2,8 @@
 import { useCallback, useState } from "react";
 import useAuth from "../useAuth";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/adminApi.js";
-import { matchesText } from "../../utils/admin/searchText.js";
+import { adminApi } from "../../api/admin/adminApi.js";
+import { matchesText } from "../../utils/shared/searchText.js";
 
 export function useAdminContent() {
   const { userId } = useAuth();

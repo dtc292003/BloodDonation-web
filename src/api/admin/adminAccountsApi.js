@@ -1,5 +1,5 @@
 import axiosClient from "../axiosClient.js";
-import { id, get } from "./adminHttp.js";
+import { id, get } from "../shared/managementHttp.js";
 import { validateAdminPage } from "../../utils/admin/adminAccountRules.js";
 
 export const adminAccountsApi = {

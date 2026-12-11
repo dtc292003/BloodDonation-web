@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/adminApi.js";
-import { matchesText } from "../../utils/admin/searchText.js";
+import { adminApi } from "../../api/admin/adminApi.js";
+import { matchesText } from "../../utils/shared/searchText.js";
 
 // Endpoint hiện tại chỉ trả hồ sơ chờ duyệt; không gọi endpoint danh sách chưa tồn tại.
 export function useAdminMedicalUnits() {

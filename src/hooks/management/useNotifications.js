@@ -1,18 +1,21 @@
 // Quản lý dữ liệu, trạng thái và thao tác thông báo. API xác nhận thành công trước khi tải lại danh sách.
 import { useCallback, useState } from "react";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/adminApi.js";
+import { notificationsApi } from "../../api/shared/notificationApi.js";
 import { getApiErrorMessage } from "../../utils/apiError.js";
-export function useAdminNotifications() {
+export function useNotifications() {
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const load = useCallback(
-    (signal) => adminApi.notifications(page, signal),
+    (signal) => notificationsApi.notifications(page, signal),
     [page],
   );
   const r = useManagementResource(`notifications:${page}`, load);
-  const unread = useManagementResource("admin-unread", adminApi.unread);
+  const unread = useManagementResource(
+    "notification-unread",
+    notificationsApi.unread,
+  );
   const refresh = () => {
     r.retry();
     unread.retry();
@@ -26,9 +29,9 @@ export function useAdminNotifications() {
     setError("");
     try {
       if (id === null) {
-        await adminApi.readAll();
+        await notificationsApi.readAll();
       } else {
-        await adminApi.read(id);
+        await notificationsApi.read(id);
       }
       refresh();
     } catch (err) {

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { Modal } from "../ui/Modal.jsx";
-import { Button } from "../ui/Button.jsx";
+import { Modal } from "../../management/ui/Modal.jsx";
+import { Button } from "../../management/ui/Button.jsx";
 import { adminAccountsApi } from "../../../api/admin/adminAccountsApi.js";
 import { permissionCopy } from "../../../constants/admin/permissionCopy.js";
 import {

@@ -1,6 +1,6 @@
 // Bộ lọc ngày duy nhất; không lặp khoảng ngày ở các biểu đồ.
-import { Button } from "../ui/Button.jsx";
-import { inputClass } from "../ui/formStyles.js";
+import { Button } from "../../management/ui/Button.jsx";
+import { inputClass } from "../../management/ui/formStyles.js";
 
 export function ReportPeriodFilter({ draft, setDraft, validation, apply }) {
   return (

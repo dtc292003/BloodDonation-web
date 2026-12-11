@@ -1,5 +1,5 @@
 // Khối giao diện NotificationList: nhận dữ liệu và callback từ hook/trang, không gọi API trực tiếp.
-import { dateText } from "../../../utils/adminRules.js";
+import { dateText } from "../../../utils/shared/managementRules.js";
 import { Button } from "../ui/Button.jsx";
 import { DataState } from "../ui/DataState.jsx";
 import { Pager } from "../ui/Pager.jsx";

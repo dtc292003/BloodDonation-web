@@ -10,7 +10,6 @@ const pageLabels = {
   "/admin/contents": "Quản lý bài viết",
   "/admin/permissions": "Quản lý quản trị viên",
   "/admin/reports": "Thống kê hoạt động",
-  "/admin/notifications": "Thông báo",
 };
 
 // Header chỉ dành cho điều hướng; tiêu đề và bộ lọc lớn nằm trong trang.
@@ -19,11 +18,13 @@ export default function ManagementHeader({ role, fullName, onOpenMenu }) {
   const base = getRolePath(role);
   const page =
     pageLabels[pathname] ??
-    (pathname.endsWith("/profile")
-      ? "Hồ sơ cá nhân"
-      : pathname.endsWith("/change-password")
-        ? "Đổi mật khẩu"
-        : "Tổng quan");
+    (pathname.endsWith("/notifications")
+      ? "Thông báo"
+      : pathname.endsWith("/profile")
+        ? "Hồ sơ cá nhân"
+        : pathname.endsWith("/change-password")
+          ? "Đổi mật khẩu"
+          : "Tổng quan");
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 md:px-6">
       <div className="flex min-w-0 items-center gap-3">
@@ -45,9 +46,9 @@ export default function ManagementHeader({ role, fullName, onOpenMenu }) {
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        {role === "ADMIN" && (
+        {base && (
           <Link
-            to="/admin/notifications"
+            to={`${base}/notifications`}
             aria-label="Thông báo"
             title="Thông báo"
             className="grid size-10 place-items-center text-slate-600 hover:bg-slate-100"

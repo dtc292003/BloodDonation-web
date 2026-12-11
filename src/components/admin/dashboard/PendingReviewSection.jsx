@@ -1,5 +1,5 @@
 // Chỉ hiển thị hàng đợi được phép; số liệu được lấy riêng theo từng quyền.
-import { adminApi } from "../../../api/adminApi.js";
+import { adminApi } from "../../../api/admin/adminApi.js";
 import { PendingRow } from "./PendingRow.jsx";
 export function PendingReviewSection({ detailed, permissions }) {
   return (

@@ -1,6 +1,6 @@
 // Quản lý dữ liệu, trạng thái và thao tác nội dung. API xác nhận thành công trước khi tải lại danh sách.
 import { useState } from "react";
-import { adminApi } from "../../api/adminApi.js";
+import { adminApi } from "../../api/admin/adminApi.js";
 import { getApiErrorMessage } from "../../utils/apiError.js";
 export function useContentEditor({ item, onClose, onSaved }) {
   const [form, setForm] = useState({

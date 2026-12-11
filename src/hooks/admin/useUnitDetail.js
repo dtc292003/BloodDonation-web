@@ -1,7 +1,7 @@
 // Quản lý dữ liệu, trạng thái và thao tác đơn vị y tế. API xác nhận thành công trước khi tải lại danh sách.
 import { useCallback, useState } from "react";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/adminApi.js";
+import { adminApi } from "../../api/admin/adminApi.js";
 import { getApiErrorMessage } from "../../utils/apiError.js";
 export function useUnitDetail({ id, onChanged }) {
   const load = useCallback((signal) => adminApi.unit(id, signal), [id]);

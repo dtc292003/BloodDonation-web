@@ -3,7 +3,7 @@ import { Button } from "../ui/Button.jsx";
 import { Heading } from "../ui/Heading.jsx";
 import { DataState } from "../ui/DataState.jsx";
 import { NotificationList } from "./NotificationList.jsx";
-export function AdminNotificationsView({
+export function NotificationsView({
   page,
   setPage,
   busy,

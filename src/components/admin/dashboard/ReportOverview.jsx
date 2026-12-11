@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { sumCounts } from "../../../utils/managementMetrics.js";
-import { DataState } from "../ui/DataState.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
 import { Metrics } from "./Metrics.jsx";
 import { ReportBreakdown } from "./ReportBreakdown.jsx";
 import { ReportPeriodFilter } from "./ReportPeriodFilter.jsx";

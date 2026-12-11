@@ -1,2 +1,0 @@
-import { Link } from "react-router";
-export default function Breadcrumb({ items }) { return <nav aria-label="Đường dẫn" className="mb-4"><ol className="flex flex-wrap items-center gap-2 text-sm text-[var(--bd-muted,#475569)]">{items.map((item,i) => <li key={`${item.label}-${i}`} className="flex items-center gap-2">{i > 0 && <span aria-hidden="true">/</span>}{i === items.length - 1 ? <span aria-current="page" className="font-medium text-[var(--bd-ink,#263445)]">{item.label}</span> : <Link to={item.path} className="hover:underline">{item.label}</Link>}</li>)}</ol></nav>; }

@@ -4,10 +4,10 @@ import {
   contentActions,
   dateText,
 } from "../../../utils/adminRules.js";
-import { Button } from "../ui/Button.jsx";
-import { DataState } from "../ui/DataState.jsx";
-import { Status } from "../ui/Status.jsx";
-import { Details } from "../ui/Details.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
+import { Status } from "../../management/ui/Status.jsx";
+import { Details } from "../../management/ui/Details.jsx";
 export function ContentPreview({ onEdit, userId, r, c }) {
   return (
     <DataState resource={r}>

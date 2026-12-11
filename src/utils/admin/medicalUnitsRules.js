@@ -1,5 +1,5 @@
 // Quy tắc nghiệp vụ đơn vị y tế: hỗ trợ UI, không thay thế kiểm tra quyền và trạng thái tại Backend.
-import { validId } from "./sharedRules.js";
+import { validId } from "../shared/managementRules.js";
 // ApprovalStatus và MedicalUnitStatus là hai vòng đời độc lập.
 export function unitActions(unit) {
   if (!unit || !validId(unit.medicalUnitId)) {

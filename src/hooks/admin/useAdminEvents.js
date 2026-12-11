@@ -1,8 +1,8 @@
 // Quản lý dữ liệu, trạng thái và thao tác sự kiện. API xác nhận thành công trước khi tải lại danh sách.
 import { useState } from "react";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/adminApi.js";
-import { matchesText } from "../../utils/admin/searchText.js";
+import { adminApi } from "../../api/admin/adminApi.js";
+import { matchesText } from "../../utils/shared/searchText.js";
 
 export function useAdminEvents() {
   const r = useManagementResource("pending-events", adminApi.pendingEvents);

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
-import { Modal } from "../ui/Modal.jsx";
-import { Button } from "../ui/Button.jsx";
-import { DataState } from "../ui/DataState.jsx";
+import { Modal } from "../../management/ui/Modal.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
 import useManagementResource from "../../../hooks/useManagementResource.js";
 import { adminAccountsApi } from "../../../api/admin/adminAccountsApi.js";
 import { canReissueAdmin } from "../../../utils/admin/adminAccountRules.js";

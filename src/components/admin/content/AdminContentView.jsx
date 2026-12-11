@@ -1,8 +1,8 @@
 // Bố cục nội dung: ghép các thành phần, nhận dữ liệu từ hook.
-import { SearchField } from "../ui/SearchField.jsx";
-import { Button } from "../ui/Button.jsx";
-import { Heading } from "../ui/Heading.jsx";
-import { ConfirmAction } from "../ui/ConfirmAction.jsx";
+import { SearchField } from "../../management/ui/SearchField.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { Heading } from "../../management/ui/Heading.jsx";
+import { ConfirmAction } from "../../management/ui/ConfirmAction.jsx";
 import { ContentEditor } from "./ContentEditor.jsx";
 import { ContentDetail } from "./ContentDetail.jsx";
 import { ContentTable } from "./ContentTable.jsx";

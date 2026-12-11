@@ -1,5 +1,5 @@
 // Khối giao diện UserFilter: nhận dữ liệu và callback từ hook/trang, không gọi API trực tiếp.
-import { inputClass } from "../ui/formStyles.js";
+import { inputClass } from "../../management/ui/formStyles.js";
 import { getRoleLabel } from "../../../constants/roles.js";
 import { LABELS } from "../../../utils/managementMetrics.js";
 export function UserFilter({

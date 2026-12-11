@@ -1,6 +1,6 @@
 // Bố cục báo cáo: ghép các thành phần, nhận dữ liệu từ hook.
-import { Button } from "../ui/Button.jsx";
-import { Heading } from "../ui/Heading.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { Heading } from "../../management/ui/Heading.jsx";
 import { PendingReviewSection } from "./PendingReviewSection.jsx";
 import { ReportOverview } from "./ReportOverview.jsx";
 export function AdminDashboardView({

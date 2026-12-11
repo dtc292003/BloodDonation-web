@@ -1,9 +1,9 @@
 // Bố cục tài khoản: ghép các thành phần, nhận dữ liệu từ hook.
 import { dateText } from "../../../utils/adminRules.js";
-import { DataState } from "../ui/DataState.jsx";
-import { Status } from "../ui/Status.jsx";
-import { Details } from "../ui/Details.jsx";
-import { Modal } from "../ui/Modal.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
+import { Status } from "../../management/ui/Status.jsx";
+import { Details } from "../../management/ui/Details.jsx";
+import { Modal } from "../../management/ui/Modal.jsx";
 import { getRoleLabel } from "../../../constants/roles.js";
 export function UserDetailView({ onClose, r, u }) {
   return (

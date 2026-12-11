@@ -1,8 +1,8 @@
 // Khối giao diện PendingUnitsTable: nhận dữ liệu và callback từ hook/trang, không gọi API trực tiếp.
-import { Button } from "../ui/Button.jsx";
-import { DataState } from "../ui/DataState.jsx";
-import { Table } from "../ui/Table.jsx";
-import { Status } from "../ui/Status.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
+import { Table } from "../../management/ui/Table.jsx";
+import { Status } from "../../management/ui/Status.jsx";
 export function PendingUnitsTable({ r, rows, setId }) {
   return (
     <DataState resource={r}>

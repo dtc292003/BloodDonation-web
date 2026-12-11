@@ -1,10 +1,10 @@
 // Khối giao diện EventDetailModal: nhận dữ liệu và callback từ hook/trang, không gọi API trực tiếp.
 import { eventActions, dateText } from "../../../utils/adminRules.js";
 import { LABELS } from "../../../utils/managementMetrics.js";
-import { Button } from "../ui/Button.jsx";
-import { Status } from "../ui/Status.jsx";
-import { Details } from "../ui/Details.jsx";
-import { Modal } from "../ui/Modal.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { Status } from "../../management/ui/Status.jsx";
+import { Details } from "../../management/ui/Details.jsx";
+import { Modal } from "../../management/ui/Modal.jsx";
 export function EventDetailModal({ setSelected, action, setAction, event }) {
   return (
     event &&

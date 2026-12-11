@@ -1,1 +1,0 @@
-export default function Section({ title, children }) { return <section className="space-y-4 rounded-xl border border-[var(--bd-line,#E2E6EB)] bg-white p-5 sm:p-6">{title && <h2 className="font-semibold">{title}</h2>}{children}</section>; }

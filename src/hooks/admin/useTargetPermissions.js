@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import useAuth from "../useAuth";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/adminApi.js";
+import { adminApi } from "../../api/admin/adminApi.js";
 import { buildPermissionChanges } from "../../utils/admin/permissionChanges.js";
 import { getApiErrorMessage } from "../../utils/apiError.js";
 

@@ -1,7 +1,7 @@
-import { Button } from "../ui/Button.jsx";
-import { Heading } from "../ui/Heading.jsx";
-import { SearchField } from "../ui/SearchField.jsx";
-import { Modal } from "../ui/Modal.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { Heading } from "../../management/ui/Heading.jsx";
+import { SearchField } from "../../management/ui/SearchField.jsx";
+import { Modal } from "../../management/ui/Modal.jsx";
 import { UnitDetail } from "./UnitDetail.jsx";
 import { PendingUnitsTable } from "./PendingUnitsTable.jsx";
 

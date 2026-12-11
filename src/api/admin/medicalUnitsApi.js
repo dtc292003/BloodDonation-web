@@ -1,7 +1,7 @@
 // API đơn vị y tế: chỉ sử dụng endpoint đã có; không tự cấp quyền hoặc cập nhật dữ liệu giả.
 import axiosClient from "../axiosClient.js";
 import { documentKey, reasonValue } from "../../utils/adminRules.js";
-import { id, get, list, patch } from "./adminHttp.js";
+import { id, get, list, patch } from "../shared/managementHttp.js";
 export const medicalUnitsApi = {
   pendingUnits: (signal) => list("/medical-units/pending", signal),
   unit: (value, signal) => get(`/medical-units/${id(value)}`, signal),

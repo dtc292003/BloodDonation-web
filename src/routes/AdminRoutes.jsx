@@ -10,7 +10,7 @@ import AdminMedicalUnitsPage from "../pages/admin/AdminMedicalUnitsPage";
 import AdminEventsPage from "../pages/admin/AdminEventsPage";
 import AdminContentPage from "../pages/admin/AdminContentPage";
 import AdminPermissionsPage from "../pages/admin/AdminPermissionsPage";
-import AdminNotificationsPage from "../pages/admin/AdminNotificationsPage";
+import NotificationsPage from "../pages/management/NotificationsPage";
 import ProfilePage from "../pages/profile/ProfilePage";
 import ChangePasswordPage from "../pages/profile/ChangePasswordPage";
 
@@ -21,7 +21,7 @@ export function adminRoutes() {
         <Route index element={<AdminDashboard />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="change-password" element={<ChangePasswordPage />} />
-        <Route path="notifications" element={<AdminNotificationsPage />} />
+        <Route path="notifications" element={<NotificationsPage />} />
         {/* Mỗi trang nghiệp vụ có guard riêng, không chỉ ẩn Sidebar. */}
         <Route
           element={

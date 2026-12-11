@@ -1,5 +1,5 @@
 // Quy tắc nghiệp vụ phân quyền: hỗ trợ UI, không thay thế kiểm tra quyền và trạng thái tại Backend.
-import { validId } from "./sharedRules.js";
+import { validId } from "../shared/managementRules.js";
 export const ADMIN_LABELS = {
   ADMIN_MANAGE_ADMIN_PERMISSIONS: "Quản lý quyền quản trị",
   ADMIN_MANAGE_USERS: "Quản lý tài khoản",

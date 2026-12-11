@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeSearch, matchesText } from "./src/utils/admin/searchText.js";
+import { normalizeSearch, matchesText } from "./src/utils/shared/searchText.js";
 import { countSeries, trendSeries } from "./src/utils/admin/chartData.js";
 import { buildPermissionChanges } from "./src/utils/admin/permissionChanges.js";
 import { roleNavigation } from "./src/constants/managementNavigation.js";

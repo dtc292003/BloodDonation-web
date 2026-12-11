@@ -4,11 +4,11 @@ import {
   contentActions,
   dateText,
 } from "../../../utils/adminRules.js";
-import { Button } from "../ui/Button.jsx";
-import { DataState } from "../ui/DataState.jsx";
-import { Table } from "../ui/Table.jsx";
-import { Status } from "../ui/Status.jsx";
-import { Pager } from "../ui/Pager.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
+import { Table } from "../../management/ui/Table.jsx";
+import { Status } from "../../management/ui/Status.jsx";
+import { Pager } from "../../management/ui/Pager.jsx";
 export function ContentTable({
   userId,
   page,

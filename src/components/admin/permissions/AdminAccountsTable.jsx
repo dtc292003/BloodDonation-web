@@ -1,6 +1,6 @@
-import { Table } from "../ui/Table.jsx";
-import { Button } from "../ui/Button.jsx";
-import { Status } from "../ui/Status.jsx";
+import { Table } from "../../management/ui/Table.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { Status } from "../../management/ui/Status.jsx";
 import {
   ADMIN_CODES,
   canReissueAdmin,

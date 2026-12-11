@@ -1,9 +1,9 @@
 // Cấu hình cột và hiển thị danh sách tài khoản; không gọi API.
 import { userActions } from "../../../utils/admin/usersRules.js";
 import { getRoleLabel } from "../../../constants/roles.js";
-import { Button } from "../ui/Button.jsx";
-import { Status } from "../ui/Status.jsx";
-import { Table } from "../ui/Table.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { Status } from "../../management/ui/Status.jsx";
+import { Table } from "../../management/ui/Table.jsx";
 
 export function UserTable({ rows, userId, onDetail, onAction }) {
   const columns = [

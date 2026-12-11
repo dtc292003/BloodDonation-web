@@ -1,10 +1,10 @@
 // Bố cục tài khoản: ghép các thành phần, nhận dữ liệu từ hook.
-import { Button } from "../ui/Button.jsx";
-import { Heading } from "../ui/Heading.jsx";
-import { DataState } from "../ui/DataState.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { Heading } from "../../management/ui/Heading.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
 import { UserTable } from "./UserTable.jsx";
-import { ConfirmAction } from "../ui/ConfirmAction.jsx";
-import { Pager } from "../ui/Pager.jsx";
+import { ConfirmAction } from "../../management/ui/ConfirmAction.jsx";
+import { Pager } from "../../management/ui/Pager.jsx";
 import { UserDetail } from "./UserDetail.jsx";
 import { UserFilter } from "./UserFilter.jsx";
 export function AdminUsersView({

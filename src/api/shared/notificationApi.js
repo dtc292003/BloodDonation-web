@@ -1,5 +1,5 @@
 // API thông báo: chỉ sử dụng endpoint đã có; không tự cấp quyền hoặc cập nhật dữ liệu giả.
-import { id, get, list, patch } from "./adminHttp.js";
+import { id, get, list, patch } from "./managementHttp.js";
 export const notificationsApi = {
   notifications: (page, signal) =>
     list("/notifications", signal, { page, size: 20 }),

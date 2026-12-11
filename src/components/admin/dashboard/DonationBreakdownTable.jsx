@@ -1,5 +1,5 @@
 import { formatNumber, LABELS } from "../../../utils/managementMetrics.js";
-import { Table } from "../ui/Table.jsx";
+import { Table } from "../../management/ui/Table.jsx";
 
 // Giữ bảng chi tiết để đọc chính xác số lượt và thể tích bên cạnh biểu đồ.
 export function DonationBreakdownTable({ title, data }) {

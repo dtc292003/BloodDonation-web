@@ -1,7 +1,7 @@
-import { Button } from "../ui/Button.jsx";
-import { Heading } from "../ui/Heading.jsx";
-import { DataState } from "../ui/DataState.jsx";
-import { SearchField } from "../ui/SearchField.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { Heading } from "../../management/ui/Heading.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
+import { SearchField } from "../../management/ui/SearchField.jsx";
 import { AdminAccountsTable } from "./AdminAccountsTable.jsx";
 import { TargetPermissions } from "./TargetPermissions.jsx";
 import { AdminInviteModal } from "./AdminInviteModal.jsx";

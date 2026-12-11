@@ -1,8 +1,8 @@
 import { useState } from "react";
 import useAuth from "../useAuth";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/adminApi.js";
-import { matchesText } from "../../utils/admin/searchText.js";
+import { adminApi } from "../../api/admin/adminApi.js";
+import { matchesText } from "../../utils/shared/searchText.js";
 import { reasonValue } from "../../utils/adminRules.js";
 
 // Quản lý bộ lọc, phân trang và thao tác trên tài khoản.

@@ -1,6 +1,6 @@
-import { Modal } from "../ui/Modal.jsx";
-import { Button } from "../ui/Button.jsx";
-import { DataState } from "../ui/DataState.jsx";
+import { Modal } from "../../management/ui/Modal.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
 import { PermissionTable } from "./PermissionTable.jsx";
 
 // Hiển thị tên/email, giải thích tác động thay đổi quyền bằng tiếng Việt.

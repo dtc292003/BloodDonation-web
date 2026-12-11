@@ -1,11 +1,11 @@
 // Khối giao diện UnitReviewPanel: nhận dữ liệu và callback từ hook/trang, không gọi API trực tiếp.
 import { unitActions, dateText } from "../../../utils/adminRules.js";
-import { Button } from "../ui/Button.jsx";
-import { DataState } from "../ui/DataState.jsx";
+import { Button } from "../../management/ui/Button.jsx";
+import { DataState } from "../../management/ui/DataState.jsx";
 import { UnitDocuments } from "./UnitDocuments.jsx";
-import { Status } from "../ui/Status.jsx";
-import { Details } from "../ui/Details.jsx";
-import { ConfirmAction } from "../ui/ConfirmAction.jsx";
+import { Status } from "../../management/ui/Status.jsx";
+import { Details } from "../../management/ui/Details.jsx";
+import { ConfirmAction } from "../../management/ui/ConfirmAction.jsx";
 import { decisions } from "../../../constants/admin/medicalUnits.js";
 export function UnitReviewPanel({
   r,
