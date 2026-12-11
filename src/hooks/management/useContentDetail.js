@@ -2,11 +2,11 @@
 import { useCallback } from "react";
 import useAuth from "../useAuth";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/admin/adminApi.js";
+import { contentApi } from "../../api/shared/contentApi.js";
 export function useContentDetail({ id, onClose, onEdit }) {
-  const { userId } = useAuth();
-  const load = useCallback((signal) => adminApi.content(id, signal), [id]);
+  const { userId, role } = useAuth();
+  const load = useCallback((signal) => contentApi.content(id, signal), [id]);
   const r = useManagementResource(`content:${id}`, load);
   const c = r.data;
-  return { onClose, onEdit, userId, r, c };
+  return { onClose, onEdit, userId, role, r, c };
 }

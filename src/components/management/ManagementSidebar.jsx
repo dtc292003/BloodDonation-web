@@ -95,7 +95,7 @@ export default function ManagementSidebar({
           justify-center gap-2
           border-t border-slate-200
           px-3 text-sm text-slate-500
-          transition-colors
+          transition-colors duration-200 motion-reduce:transition-none
           hover:bg-slate-50
           hover:text-slate-800
           lg:flex

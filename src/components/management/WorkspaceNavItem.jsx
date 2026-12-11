@@ -12,7 +12,7 @@ export function WorkspaceNavItem({ item, base, collapsed, onNavigate }) {
     relative flex min-h-11
     items-center rounded-sm
     text-[13px] font-medium
-    transition-colors duration-150
+    transition-colors duration-200 motion-reduce:transition-none
     focus-visible:outline-2
     focus-visible:outline-[#B4232D]
     ${collapsed ? "justify-center px-0" : "gap-3 px-3"}
@@ -44,7 +44,7 @@ export function WorkspaceNavItem({ item, base, collapsed, onNavigate }) {
 
   return (
     <NavLink
-      end
+      end={item.path === ""}
       to={`${base}${item.path}`}
       title={item.label}
       aria-label={item.label}

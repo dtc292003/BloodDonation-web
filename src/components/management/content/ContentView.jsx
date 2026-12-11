@@ -1,13 +1,14 @@
 // Bố cục nội dung: ghép các thành phần, nhận dữ liệu từ hook.
-import { SearchField } from "../../management/ui/SearchField.jsx";
-import { Button } from "../../management/ui/Button.jsx";
-import { Heading } from "../../management/ui/Heading.jsx";
-import { ConfirmAction } from "../../management/ui/ConfirmAction.jsx";
+import { SearchField } from "../ui/SearchField.jsx";
+import { Button } from "../ui/Button.jsx";
+import { Heading } from "../ui/Heading.jsx";
+import { ConfirmAction } from "../ui/ConfirmAction.jsx";
 import { ContentEditor } from "./ContentEditor.jsx";
 import { ContentDetail } from "./ContentDetail.jsx";
 import { ContentTable } from "./ContentTable.jsx";
-export function AdminContentView({
+export function ContentView({
   userId,
+  role,
   query,
   setQuery,
   hasNext,
@@ -29,7 +30,11 @@ export function AdminContentView({
     <section className="space-y-5">
       <Heading
         title="Quản lý bài viết"
-        description="Viết và công bố bài của bạn, kiểm tra các bài viết trên hệ thống."
+        description={
+          role === "ADMIN"
+            ? "Viết và công bố bài của bạn, kiểm tra các bài viết trên hệ thống."
+            : "Soạn thảo và công bố bài viết của đơn vị."
+        }
       >
         <div className="flex gap-2">
           <Button onClick={r.retry}>Làm mới</Button>
@@ -50,6 +55,7 @@ export function AdminContentView({
       />
       <ContentTable
         userId={userId}
+        role={role}
         page={page}
         setPage={setPage}
         setDetail={setDetail}

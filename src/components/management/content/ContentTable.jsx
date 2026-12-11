@@ -2,15 +2,16 @@
 import {
   CONTENT_TYPES,
   contentActions,
-  dateText,
-} from "../../../utils/adminRules.js";
-import { Button } from "../../management/ui/Button.jsx";
-import { DataState } from "../../management/ui/DataState.jsx";
-import { Table } from "../../management/ui/Table.jsx";
-import { Status } from "../../management/ui/Status.jsx";
-import { Pager } from "../../management/ui/Pager.jsx";
+} from "../../../utils/shared/contentRules.js";
+import { dateText } from "../../../utils/shared/managementRules.js";
+import { ActionMenu } from "../ui/ActionMenu.jsx";
+import { DataState } from "../ui/DataState.jsx";
+import { Table } from "../ui/Table.jsx";
+import { Status } from "../ui/Status.jsx";
+import { Pager } from "../ui/Pager.jsx";
 export function ContentTable({
   userId,
+  role,
   page,
   setPage,
   setDetail,
@@ -45,20 +46,25 @@ export function ContentTable({
           {
             label: "Thao tác",
             render: (x) => (
-              <div className="flex flex-wrap gap-2">
-                <Button onClick={() => setDetail(x.contentId)}>Xem</Button>
-                {contentActions(x, userId)
-                  .filter((a) => a !== "EDIT")
-                  .map((a) => (
-                    <Button
-                      key={a}
-                      danger={a === "HIDE"}
-                      onClick={() => setAction({ item: x, a })}
-                    >
-                      {a === "PUBLISH" ? "Công bố" : "Ẩn bài"}
-                    </Button>
-                  ))}
-              </div>
+              <ActionMenu
+                items={[
+                  {
+                    key: "detail",
+                    label: "Xem bài viết",
+                    icon: "article",
+                    onSelect: () => setDetail(x.contentId),
+                  },
+                  ...contentActions(x, userId, role)
+                    .filter((a) => a !== "EDIT")
+                    .map((a) => ({
+                      key: a,
+                      label: a === "PUBLISH" ? "Công bố" : "Ẩn bài",
+                      icon: a === "PUBLISH" ? "publish" : "visibility_off",
+                      danger: a === "HIDE",
+                      onSelect: () => setAction({ item: x, a }),
+                    })),
+                ]}
+              />
             ),
           },
         ]}

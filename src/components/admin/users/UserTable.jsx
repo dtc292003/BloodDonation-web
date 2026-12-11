@@ -1,7 +1,7 @@
 // Cấu hình cột và hiển thị danh sách tài khoản; không gọi API.
 import { userActions } from "../../../utils/admin/usersRules.js";
 import { getRoleLabel } from "../../../constants/roles.js";
-import { Button } from "../../management/ui/Button.jsx";
+import { ActionMenu } from "../../management/ui/ActionMenu.jsx";
 import { Status } from "../../management/ui/Status.jsx";
 import { Table } from "../../management/ui/Table.jsx";
 
@@ -25,18 +25,23 @@ export function UserTable({ rows, userId, onDetail, onAction }) {
     {
       label: "Thao tác",
       render: (u) => (
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => onDetail(u.userId)}>Chi tiết</Button>
-          {userActions(u, userId).map((a) => (
-            <Button
-              key={a}
-              danger={a === "LOCK"}
-              onClick={() => onAction({ u, a })}
-            >
-              {a === "LOCK" ? "Khóa" : "Mở khóa"}
-            </Button>
-          ))}
-        </div>
+        <ActionMenu
+          items={[
+            {
+              key: "detail",
+              label: "Chi tiết",
+              icon: "person",
+              onSelect: () => onDetail(u.userId),
+            },
+            ...userActions(u, userId).map((a) => ({
+              key: a,
+              label: a === "LOCK" ? "Khóa tài khoản" : "Mở khóa tài khoản",
+              icon: a === "LOCK" ? "lock" : "lock_open",
+              danger: a === "LOCK",
+              onSelect: () => onAction({ u, a }),
+            })),
+          ]}
+        />
       ),
     },
   ];

@@ -20,7 +20,10 @@ export function Table({
         <tbody className="divide-y divide-[#E2E6EB]">
           {rows.length ? (
             rows.map((row) => (
-              <tr key={rowKey(row)} className="hover:bg-[#FAFBFC]">
+              <tr
+                key={rowKey(row)}
+                className="transition-colors duration-150 hover:bg-[#F1F4F8] motion-reduce:transition-none"
+              >
                 {columns.map((c) => (
                   <td
                     key={c.label}

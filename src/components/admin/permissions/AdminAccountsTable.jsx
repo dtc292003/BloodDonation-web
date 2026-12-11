@@ -1,5 +1,5 @@
 import { Table } from "../../management/ui/Table.jsx";
-import { Button } from "../../management/ui/Button.jsx";
+import { ActionMenu } from "../../management/ui/ActionMenu.jsx";
 import { Status } from "../../management/ui/Status.jsx";
 import {
   ADMIN_CODES,
@@ -78,21 +78,30 @@ export function AdminAccountsTable({
         {
           label: "Thao tác",
           render: (user) => (
-            <div className="flex flex-wrap gap-2">
-              <Button
-                disabled={!catalogReady}
-                onClick={() => openDialog("permissions", user)}
-              >
-                {String(user.userId) === String(userId)
-                  ? "Xem quyền của tôi"
-                  : "Chỉnh sửa quyền"}
-              </Button>
-              {canReissueAdmin(user, userId, permissions) && (
-                <Button onClick={() => openDialog("reissue", user)}>
-                  Cấp lại mật khẩu
-                </Button>
-              )}
-            </div>
+            <ActionMenu
+              items={[
+                {
+                  key: "permissions",
+                  label:
+                    String(user.userId) === String(userId)
+                      ? "Xem quyền của tôi"
+                      : "Chỉnh sửa quyền",
+                  icon: "admin_panel_settings",
+                  disabled: !catalogReady,
+                  onSelect: () => openDialog("permissions", user),
+                },
+                ...(canReissueAdmin(user, userId, permissions)
+                  ? [
+                      {
+                        key: "reissue",
+                        label: "Cấp lại mật khẩu",
+                        icon: "key",
+                        onSelect: () => openDialog("reissue", user),
+                      },
+                    ]
+                  : []),
+              ]}
+            />
           ),
         },
       ]}

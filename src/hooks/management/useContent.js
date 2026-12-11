@@ -2,33 +2,41 @@
 import { useCallback, useState } from "react";
 import useAuth from "../useAuth";
 import useManagementResource from "../useManagementResource.js";
-import { adminApi } from "../../api/admin/adminApi.js";
+import { contentApi } from "../../api/shared/contentApi.js";
+import { contentApi as adminContentApi } from "../../api/admin/contentApi.js";
+import { contentActions } from "../../utils/shared/contentRules.js";
 import { matchesText } from "../../utils/shared/searchText.js";
 
-export function useAdminContent() {
-  const { userId } = useAuth();
+export function useContent() {
+  const { userId, role } = useAuth();
   const [page, setPage] = useState(0);
   const [editor, setEditor] = useState(null);
   const [detail, setDetail] = useState(null);
   const [action, setAction] = useState(null);
   const [notice, setNotice] = useState("");
-  const load = useCallback((signal) => adminApi.contents(page, signal), [page]);
+  const load = useCallback(
+    (signal) => contentApi.contents(page, signal),
+    [page],
+  );
   const r = useManagementResource(`content-list:${page}`, load);
   const [query, setQuery] = useState("");
   const rows = (r.data ?? []).filter((item) => matchesText(query, item.title));
   const hasNext = r.data?.length === 20;
   // Vòng đời bài viết do Backend kiểm soát; không cập nhật giả trạng thái ở UI.
   const submitDecision = async () => {
+    if (!contentActions(action.item, userId, role).includes(action.a))
+      throw new Error("Thao tác không được phép.");
     if (action.a === "PUBLISH") {
-      await adminApi.publish(action.item.contentId);
+      await contentApi.publish(action.item.contentId);
     } else {
-      await adminApi.hide(action.item.contentId);
+      await adminContentApi.hide(action.item.contentId);
     }
     setNotice("Đã cập nhật nội dung.");
     r.retry();
   };
   return {
     userId,
+    role,
     query,
     setQuery,
     hasNext,

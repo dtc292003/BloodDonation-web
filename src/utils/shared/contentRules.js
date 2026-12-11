@@ -1,3 +1,4 @@
+import { validId } from "./managementRules.js";
 export const CONTENT_TYPES = {
   NEWS: "Tin tức",
   KNOWLEDGE: "Kiến thức",
@@ -22,4 +23,16 @@ export function contentPayload(form) {
     );
   }
   return { title, body, contentType };
+}
+
+// Chủ bài được sửa/công bố bản nháp; chỉ ADMIN có thể ẩn bài đã công bố.
+export function contentActions(row, actorId, role = "ADMIN") {
+  if (!["ADMIN", "MEDICAL"].includes(role)) return [];
+  if (
+    row?.contentStatus === "DRAFT" &&
+    validId(actorId) &&
+    String(row.creatorId) === String(actorId)
+  )
+    return ["EDIT", "PUBLISH"];
+  return role === "ADMIN" && row?.contentStatus === "PUBLISHED" ? ["HIDE"] : [];
 }

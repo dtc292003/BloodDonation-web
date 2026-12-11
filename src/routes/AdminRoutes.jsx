@@ -1,5 +1,5 @@
 // React Router yêu cầu Route/Fragment trực tiếp; hàm này trả về cây Route, không chứa hook.
-import { Route } from "react-router";
+import { Navigate, Route } from "react-router";
 import { ROLES } from "../constants/roles";
 import { PERMISSIONS as P } from "../constants/permissions";
 import ProtectedRoute from "./ProtectedRoute";
@@ -8,9 +8,8 @@ import AdminDashboard from "../pages/admin/AdminDashboard";
 import AdminUsersPage from "../pages/admin/AdminUsersPage";
 import AdminMedicalUnitsPage from "../pages/admin/AdminMedicalUnitsPage";
 import AdminEventsPage from "../pages/admin/AdminEventsPage";
-import AdminContentPage from "../pages/admin/AdminContentPage";
+import ContentPage from "../pages/management/ContentPage";
 import AdminPermissionsPage from "../pages/admin/AdminPermissionsPage";
-import NotificationsPage from "../pages/management/NotificationsPage";
 import ProfilePage from "../pages/profile/ProfilePage";
 import ChangePasswordPage from "../pages/profile/ChangePasswordPage";
 
@@ -21,7 +20,10 @@ export function adminRoutes() {
         <Route index element={<AdminDashboard />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="change-password" element={<ChangePasswordPage />} />
-        <Route path="notifications" element={<NotificationsPage />} />
+        <Route
+          path="notifications"
+          element={<Navigate to="/admin" replace />}
+        />
         {/* Mỗi trang nghiệp vụ có guard riêng, không chỉ ẩn Sidebar. */}
         <Route
           element={
@@ -51,7 +53,7 @@ export function adminRoutes() {
             <ProtectedRoute requiredPermissions={[P.ADMIN_MANAGE_CONTENT]} />
           }
         >
-          <Route path="contents" element={<AdminContentPage />} />
+          <Route path="contents" element={<ContentPage />} />
         </Route>
         <Route
           element={

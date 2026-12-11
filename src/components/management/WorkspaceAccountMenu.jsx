@@ -4,7 +4,7 @@ import useLogout from "../../hooks/useLogout.js";
 import { Icon } from "./ManagementUI";
 
 // Dropdown native: đóng khi chọn mục, nhấn Escape hoặc bấm ra ngoài.
-export function WorkspaceAccountMenu({ base, fullName }) {
+export function WorkspaceAccountMenu({ base, fullName, role }) {
   const menu = useRef(null);
   const { logout, loading } = useLogout();
   const close = () => {
@@ -21,7 +21,7 @@ export function WorkspaceAccountMenu({ base, fullName }) {
   }, []);
 
   const rowClass =
-    "flex w-full items-center gap-3 px-4 py-3 text-left text-sm hover:bg-slate-50";
+    "flex w-full items-center gap-3 px-4 py-3 text-left text-sm transition-colors duration-150 hover:bg-slate-50 motion-reduce:transition-none";
   return (
     <details
       ref={menu}
@@ -39,10 +39,15 @@ export function WorkspaceAccountMenu({ base, fullName }) {
         </span>
         <Icon name="expand_more" className="text-lg text-slate-500" />
       </summary>
-      <div className="absolute right-0 top-full z-40 mt-2 w-56 border border-slate-200 bg-white py-1 shadow-lg">
+      <div className="management-account-panel absolute right-0 top-full z-40 mt-2 w-56 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
         <Link to={`${base}/profile`} onClick={close} className={rowClass}>
           <Icon name="person" /> Hồ sơ cá nhân
         </Link>
+        {role === "MEDICAL" && (
+          <Link to={`${base}/unit`} onClick={close} className={rowClass}>
+            <Icon name="domain" /> Hồ sơ đơn vị
+          </Link>
+        )}
         <Link
           to={`${base}/change-password`}
           onClick={close}

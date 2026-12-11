@@ -33,12 +33,11 @@ export const NAVIGATION = {
   ],
   MEDICAL: [
     entry("Tổng quan", "dashboard", [], ""),
-    entry("Đơn vị của tôi", "domain"),
-    entry("Nhân sự", "group"),
-    entry("Sự kiện hiến máu", "event"),
-    entry("Yêu cầu máu", "bloodtype"),
-    entry("Nội dung", "article"),
-    entry("Thống kê & báo cáo", "monitoring"),
+    entry("Nhân sự", "group", [], "/employees"),
+    entry("Sự kiện hiến máu", "event", [], "/events"),
+    entry("Yêu cầu máu", "bloodtype", [], "/blood-requests"),
+    entry("Nội dung", "article", [], "/contents"),
+    entry("Thống kê & báo cáo", "monitoring", [], "/reports"),
   ],
   STAFF: [
     entry("Tổng quan", "dashboard", [], ""),

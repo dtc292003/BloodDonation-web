@@ -1,7 +1,7 @@
 // Khối giao diện ContentForm: nhận dữ liệu và callback từ hook/trang, không gọi API trực tiếp.
-import { CONTENT_TYPES } from "../../../utils/adminRules.js";
-import { Button } from "../../management/ui/Button.jsx";
-import { inputClass } from "../../management/ui/formStyles.js";
+import { CONTENT_TYPES } from "../../../utils/shared/contentRules.js";
+import { Button } from "../ui/Button.jsx";
+import { inputClass } from "../ui/formStyles.js";
 export function ContentForm({ onClose, form, busy, error, change, submit }) {
   return (
     <form className="space-y-4" onSubmit={submit}>

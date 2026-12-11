@@ -1,6 +1,6 @@
 // Quản lý dữ liệu, trạng thái và thao tác nội dung. API xác nhận thành công trước khi tải lại danh sách.
 import { useState } from "react";
-import { adminApi } from "../../api/admin/adminApi.js";
+import { contentApi } from "../../api/shared/contentApi.js";
 import { getApiErrorMessage } from "../../utils/apiError.js";
 export function useContentEditor({ item, onClose, onSaved }) {
   const [form, setForm] = useState({
@@ -21,9 +21,9 @@ export function useContentEditor({ item, onClose, onSaved }) {
     setError("");
     try {
       if (item) {
-        await adminApi.updateContent(item.contentId, form);
+        await contentApi.updateContent(item.contentId, form);
       } else {
-        await adminApi.createContent(form);
+        await contentApi.createContent(form);
       }
       onSaved();
     } catch (err) {

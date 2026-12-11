@@ -23,14 +23,14 @@ export default function ManagementLayout() {
       style={{ fontFamily: '"Be Vietnam Pro", sans-serif' }}
     >
       <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden lg:block ${collapsed ? "w-20" : "w-60"}`}
+        className={`fixed inset-y-0 left-0 z-30 hidden transition-[width] duration-250 ease-in-out motion-reduce:transition-none lg:block ${collapsed ? "w-20" : "w-60"}`}
       >
         <ManagementSidebar {...sidebar} collapsed={collapsed} />
       </aside>
       <dialog
         ref={dialog}
         aria-label="Menu quản trị"
-        className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-[min(300px,85vw)] max-w-none bg-white p-0 backdrop:bg-slate-950/40 backdrop:backdrop-blur-sm lg:hidden"
+        className="management-sidebar-dialog fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-[min(300px,85vw)] max-w-none bg-white p-0 backdrop:bg-slate-950/40 backdrop:backdrop-blur-sm lg:hidden"
         onClick={(event) => {
           if (event.target === dialog.current) closeMenu();
         }}
@@ -47,8 +47,11 @@ export default function ManagementLayout() {
           </button>
         </div>
       </dialog>
-      <div className={collapsed ? "lg:pl-20" : "lg:pl-60"}>
+      <div
+        className={`transition-[padding] duration-250 ease-in-out motion-reduce:transition-none ${collapsed ? "lg:pl-20" : "lg:pl-60"}`}
+      >
         <ManagementHeader
+          key={`${role}:${userId}`}
           role={role}
           fullName={fullName}
           onOpenMenu={() => dialog.current?.showModal()}

@@ -59,3 +59,44 @@ body {
     "GRAD" 0,
     "opsz" 24;
 }
+
+/* Chuyển động dùng chung của workspace. Không ảnh hưởng giao diện auth/public. */
+@keyframes management-enter {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes management-modal-enter {
+  from { opacity: 0; transform: translateY(6px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes management-drawer-enter {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes management-sidebar-enter {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes management-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.management-popover:popover-open,
+ details[open] > .management-account-panel {
+  animation: management-enter 150ms ease-out both;
+}
+.management-popover[data-drawer="true"]:popover-open {
+  animation: management-drawer-enter 200ms ease-out both;
+}
+.management-modal[open] { animation: management-modal-enter 200ms ease-out both; }
+.management-sidebar-dialog[open] { animation: management-sidebar-enter 250ms ease-out both; }
+.management-modal[open]::backdrop,
+.management-sidebar-dialog[open]::backdrop { animation: management-backdrop-enter 200ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .management-popover:popover-open,
+  details[open] > .management-account-panel,
+  .management-modal[open], .management-sidebar-dialog[open],
+  .management-modal[open]::backdrop, .management-sidebar-dialog[open]::backdrop {
+    animation: none;
+  }
+}

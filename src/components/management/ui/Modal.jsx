@@ -19,7 +19,7 @@ export function Modal({ title, onClose, children, busy = false }) {
         }
       }}
       aria-label={title}
-      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-md border border-[#E2E6EB] bg-white p-0 text-[#263445] shadow-xl backdrop:bg-slate-950/45 backdrop:backdrop-blur-sm"
+      className="management-modal m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-md border border-[#E2E6EB] bg-white p-0 text-[#263445] shadow-xl backdrop:bg-slate-950/45 backdrop:backdrop-blur-sm"
     >
       <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#E2E6EB] bg-white px-5 py-4">
         <h2 className="text-lg font-semibold">{title}</h2>

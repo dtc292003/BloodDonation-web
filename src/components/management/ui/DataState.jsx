@@ -3,12 +3,20 @@ import { Button } from "./Button.jsx";
 export function DataState({ resource, children }) {
   if (resource.loading) {
     return (
-      <p
+      <div
         role="status"
-        className="border-y border-[#E2E6EB] bg-white p-6 text-sm text-[#64748B]"
+        className="space-y-3 rounded-md border border-[#E2E6EB] bg-white p-4 text-sm text-[#64748B]"
       >
-        Đang tải dữ liệu…
-      </p>
+        <p>Đang tải dữ liệu…</p>
+        <div
+          aria-hidden="true"
+          className="h-2 w-2/3 animate-pulse rounded bg-slate-200 motion-reduce:animate-none"
+        />
+        <div
+          aria-hidden="true"
+          className="h-2 w-1/2 animate-pulse rounded bg-slate-100 motion-reduce:animate-none"
+        />
+      </div>
     );
   }
   if (resource.error) {

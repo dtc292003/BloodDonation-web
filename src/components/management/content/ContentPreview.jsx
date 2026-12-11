@@ -2,13 +2,13 @@
 import {
   CONTENT_TYPES,
   contentActions,
-  dateText,
-} from "../../../utils/adminRules.js";
-import { Button } from "../../management/ui/Button.jsx";
-import { DataState } from "../../management/ui/DataState.jsx";
-import { Status } from "../../management/ui/Status.jsx";
-import { Details } from "../../management/ui/Details.jsx";
-export function ContentPreview({ onEdit, userId, r, c }) {
+} from "../../../utils/shared/contentRules.js";
+import { dateText } from "../../../utils/shared/managementRules.js";
+import { Button } from "../ui/Button.jsx";
+import { DataState } from "../ui/DataState.jsx";
+import { Status } from "../ui/Status.jsx";
+import { Details } from "../ui/Details.jsx";
+export function ContentPreview({ onEdit, userId, role, r, c }) {
   return (
     <DataState resource={r}>
       {c && (
@@ -25,7 +25,7 @@ export function ContentPreview({ onEdit, userId, r, c }) {
           <p className="whitespace-pre-wrap wrap-break-word text-sm leading-7">
             {c.body}
           </p>
-          {contentActions(c, userId).includes("EDIT") && (
+          {contentActions(c, userId, role).includes("EDIT") && (
             <Button onClick={() => onEdit(c)}>Chỉnh sửa bản nháp</Button>
           )}
         </>

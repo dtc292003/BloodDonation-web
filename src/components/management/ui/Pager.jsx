@@ -3,10 +3,7 @@ import { Button } from "./Button.jsx";
 export function Pager({ page, onChange, hasNext, loading = false }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#64748B]">
-      <span>
-        Trang
-        {page + 1}
-      </span>
+      <span>Trang {page + 1}</span>
       <div className="flex gap-2">
         <Button
           disabled={loading || page === 0}

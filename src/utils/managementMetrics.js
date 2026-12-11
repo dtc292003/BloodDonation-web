@@ -75,4 +75,13 @@ export const LABELS = {
   OTHER: "Khác",
   EVENT: "Sự kiện",
   MATCH: "Kết nối",
+  CLOSED: "Đã đóng",
+  NORMAL: "Bình thường",
+  URGENT: "Cấp thiết",
+  EMERGENCY: "Khẩn cấp",
+  INVITATION: "Lời mời",
+  APPLICATION: "Đăng ký hỗ trợ",
+  MEDICAL_VERIFIED: "Y tế xác minh",
+  SELF_REPORTED: "Tự khai báo",
+  UNKNOWN: "Chưa xác định",
 };
